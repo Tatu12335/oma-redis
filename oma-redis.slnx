@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="oma-redis/oma-redis.csproj" />
+  <Folder Name="/src/">
+    <Project Path="oma-redis/oma-redis.csproj" />
+  </Folder>
 </Solution>
