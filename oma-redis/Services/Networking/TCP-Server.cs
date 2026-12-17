@@ -11,7 +11,7 @@ namespace oma_redis.Services.Networking
         // and the server layer will focus on the core functionality.
         private Socket tcpSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         public void StartServer(int port)
-        { 
+        {
             tcpSocket.Bind(new IPEndPoint(IPAddress.Loopback, port));
             tcpSocket.Listen(128);
         }
