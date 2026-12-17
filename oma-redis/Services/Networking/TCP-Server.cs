@@ -6,11 +6,24 @@ namespace oma_redis.Services.Networking
 {
     public class TCP_Server : ITCP_Server
     {
-        public async Task StartServerAsync(int port)
+        // I will catch exceptions in the CLI layer, So the responsibilities are separated. 
+        // The same will apply to accepting connections, and handling them. The CLI layer will handle exceptions,
+        // and the server layer will focus on the core functionality.
+        public void StartServer(int port)
         {
             var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-            socket.Bind(new IPEndPoint(IPAddress.Any, port));
-            socket.Listen(10);
+            socket.Bind(new IPEndPoint(IPAddress.Loopback, port));
+            socket.Listen(128);
         }
+
+        public async Task AcceptConnections(Socket socket, CancellationToken cancellationToken)
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                var clientSocket = await socket.AcceptAsync(cancellationToken);
+                // Handle the accepted connection (e.g., read/write data)
+            }
+        }
+
     }
 }
