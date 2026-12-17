@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using oma_redis.Domain.Storage;
 
 namespace oma_redis.Interfaces
 {
     public interface IAOFWriter
     {
-
+        public Task WriteBytesAsync(byte[] bytes, CancellationToken cancellationToken);
     }
 }
