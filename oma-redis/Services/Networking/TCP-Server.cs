@@ -9,20 +9,20 @@ namespace oma_redis.Services.Networking
         // I will catch exceptions in the CLI layer, So the responsibilities are separated. 
         // The same will apply to accepting connections, and handling them. The CLI layer will handle exceptions,
         // and the server layer will focus on the core functionality.
+        private Socket tcpSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         public void StartServer(int port)
-        {
-            var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-            socket.Bind(new IPEndPoint(IPAddress.Loopback, port));
-            socket.Listen(128);
+        { 
+            tcpSocket.Bind(new IPEndPoint(IPAddress.Loopback, port));
+            tcpSocket.Listen(128);
         }
 
-        public async Task AcceptConnections(Socket socket, CancellationToken cancellationToken)
+        public async Task AcceptConnections(CancellationToken cancellationToken)
         {
             while (!cancellationToken.IsCancellationRequested)
             {
-                var clientSocket = await socket.AcceptAsync(cancellationToken);
-                // Handle the accepted connection (e.g., read/write data)
+                using var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken);
             }
+            tcpSocket.Dispose();
         }
 
     }
