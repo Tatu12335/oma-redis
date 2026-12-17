@@ -25,28 +25,27 @@ namespace oma_redis.CLI.Commands
 
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
-            // Starting the server, and accepting connections will be handled by different try/catch blocks.
+            // Starting the server, and accepting connections will be handled by different try/catch blocks
+            // decided to keep them at the same try/catch because the result will be about the same.
 
             try
             {
                 _tcpServer.StartServer(settings.Port);
+                _tcpServer.AcceptConnections(cancellationToken);
             }
+         
             catch (SocketException soex)
             {
-                AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port {settings.Port}[/]");
-                if (soex.SocketErrorCode == SocketError.AddressAlreadyInUse)
-                {
-                    AnsiConsole.MarkupLine($"[red]❌ Port {settings.Port} is already in use. Please choose a different port.[/]");
-                }
-
-                else
-                {
-                    AnsiConsole.MarkupLine($"[red]❌ Socket error: {soex.Message}[/]");
-                }
-
+                AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port: {settings.Port}, SocketErrorCode: {soex.SocketErrorCode}[/]");
                 return 1;
-
             }
+
+            catch(OperationCanceledException ocex)
+            {
+                AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.Port}[/]");
+                return 0;
+            }
+          
             // Other exceptions are handled by Spectre.Console.Cli
 
             AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.Port}[/]");

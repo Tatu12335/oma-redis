@@ -10,9 +10,16 @@ class Program
     {
         var services = new ServiceCollection();
 
-        services.AddTransient<ITCP_Server, TCP_Server>();
-        services.AddTransient<ServerStartCommand>();
+        services.AddSingleton<ITCP_Server, TCP_Server>();
+        services.AddSingleton<ServerStartCommand>();
         services.AddTransient<SetCommand>();
+        CancellationTokenSource cts = new CancellationTokenSource();
+
+        Console.CancelKeyPress += (_, e) =>
+        {
+            e.Cancel = true;
+            cts.Cancel();
+        };
         var registrar = new TypeRegistrar(services);
 
         var ui = new CommandApp(registrar);
@@ -24,7 +31,6 @@ class Program
             config.AddCommand<SetCommand>("set");
         });
 
-        return await ui.RunAsync(args);
-
+        return await ui.RunAsync(args, cts.Token);
     }
 }
