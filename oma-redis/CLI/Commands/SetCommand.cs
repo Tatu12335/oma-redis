@@ -23,6 +23,6 @@ namespace oma_redis.CLI.Commands
             Console.WriteLine($"Setting key '{settings.Key}' to value '{settings.Value}'");
             return 0;
         }
-
+    
     }
 }
