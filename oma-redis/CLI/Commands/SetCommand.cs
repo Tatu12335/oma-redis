@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using oma_redis.Interfaces;
 using Spectre.Console.Cli;
-using oma_redis.Interfaces;
+using System.Net.Sockets;
 namespace oma_redis.CLI.Commands
 {
     public class SetCommand : Command<SetCommand.Settings>
@@ -27,6 +23,6 @@ namespace oma_redis.CLI.Commands
             Console.WriteLine($"Setting key '{settings.Key}' to value '{settings.Value}'");
             return 0;
         }
-    
+
     }
 }
