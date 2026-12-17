@@ -5,8 +5,8 @@ namespace oma_redis.CLI.Commands
 {
     public class SetCommand : Command<SetCommand.Settings>
     {
-        private readonly ISetOperations _setOperations;
-        public SetCommand(ISetOperations setOperations)
+        private readonly IAOFWriter _setOperations;
+        public SetCommand(IAOFWriter setOperations)
         {
             _setOperations = setOperations;
         }
