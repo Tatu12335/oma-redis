@@ -39,7 +39,7 @@ namespace oma_redis.CLI.Commands
                 AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port: {settings.Port}, SocketErrorCode: {soex.SocketErrorCode}[/]");
                 return 1;
             }
-
+           
             catch(OperationCanceledException ocex)
             {
                 AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.Port}[/]");

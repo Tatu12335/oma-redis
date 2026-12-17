@@ -5,7 +5,11 @@ namespace oma_redis.CLI.Commands
 {
     public class SetCommand : Command<SetCommand.Settings>
     {
-        private readonly  _setOperations;
+        private readonly IAOFWriter _setOperations;
+        public SetCommand(IAOFWriter setOperations)
+        {
+            _setOperations = setOperations;
+        }
 
         public class Settings : CommandSettings
         {
@@ -19,6 +23,6 @@ namespace oma_redis.CLI.Commands
             Console.WriteLine($"Setting key '{settings.Key}' to value '{settings.Value}'");
             return 0;
         }
-
+    
     }
 }
