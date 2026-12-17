@@ -5,11 +5,7 @@ namespace oma_redis.CLI.Commands
 {
     public class SetCommand : Command<SetCommand.Settings>
     {
-        private readonly ISetOperations _setOperations;
-        public SetCommand(ISetOperations setOperations)
-        {
-            _setOperations = setOperations;
-        }
+        private readonly  _setOperations;
 
         public class Settings : CommandSettings
         {
