@@ -1,6 +1,9 @@
 ﻿using oma_redis.Interfaces;
 using Spectre.Console;
 using Spectre.Console.Cli;
+using System.ComponentModel;
+using System.Net;
+using System.Net.Sockets;
 
 namespace oma_redis.CLI.Commands
 {
@@ -14,14 +17,38 @@ namespace oma_redis.CLI.Commands
 
         public class Settings : CommandSettings
         {
-            [CommandArgument(0, "<port>")]
+            [CommandOption("--port|-p")]
+            [Description("The port number to start the server on (Optional), defaults to 6379")]
+            [DefaultValue(6379)]
             public int Port { get; set; }
         }
 
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
-           
-            await _tcpServer.StartServerAsync(settings.Port);
+            // Starting the server, and accepting connections will be handled by different try/catch blocks.
+
+            try
+            {
+                _tcpServer.StartServer(settings.Port);
+            }
+            catch (SocketException soex)
+            {
+                AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port {settings.Port}[/]");
+                if (soex.SocketErrorCode == SocketError.AddressAlreadyInUse)
+                {
+                    AnsiConsole.MarkupLine($"[red]❌ Port {settings.Port} is already in use. Please choose a different port.[/]");
+                }
+
+                else
+                {
+                    AnsiConsole.MarkupLine($"[red]❌ Socket error: {soex.Message}[/]");
+                }
+
+                return 1;
+
+            }
+            // Other exceptions are handled by Spectre.Console.Cli
+
             AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.Port}[/]");
             return 0;
         }

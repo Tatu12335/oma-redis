@@ -2,7 +2,8 @@
 {
     public interface ITCP_Server
     {
-        public Task StartServerAsync(int port);
+        public void StartServer(int port);
+
 
     }
 }
