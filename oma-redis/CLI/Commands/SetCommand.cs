@@ -1,6 +1,5 @@
 ﻿using oma_redis.Interfaces;
 using Spectre.Console.Cli;
-using System.Net.Sockets;
 namespace oma_redis.CLI.Commands
 {
     public class SetCommand : Command<SetCommand.Settings>
