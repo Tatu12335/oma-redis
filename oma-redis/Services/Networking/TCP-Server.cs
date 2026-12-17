@@ -19,7 +19,7 @@ namespace oma_redis.Services.Networking
         public async Task AcceptConnections(CancellationToken cancellationToken)
         {
             while (!cancellationToken.IsCancellationRequested)
-            {
+        {
                 using var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken);
             }
 
