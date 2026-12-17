@@ -5,9 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace oma_redis.Services.Set
+namespace oma_redis.Services.Persistance
 {
-    public class SetOperations : ISetOperations
+    public class AOFWriter : IAOFWriter
     {
+
     }
 }
