@@ -1,5 +1,4 @@
-﻿using oma_redis.Domain.Storage;
-using oma_redis.Interfaces;
+﻿using oma_redis.Interfaces;
 using System.Text;
 
 namespace oma_redis.Services.Persistance
@@ -10,13 +9,17 @@ namespace oma_redis.Services.Persistance
         private readonly string _aofFilePath = Path.Combine
             (Environment.GetFolderPath
             (Environment.SpecialFolder.LocalApplicationData)
-            , "oma_redis" ,"appendonly.aof");
+            , "oma_redis");
         // The upper looks like a obfuscation tactic xd, but it works so fine
         public AOFWriter()
         {
-            if (!File.Exists(_aofFilePath))
+            if (!Directory.Exists(_aofFilePath))
             {
-                File.Create(_aofFilePath).Dispose();
+                Directory.CreateDirectory(_aofFilePath);
+            }
+            if (!File.Exists(Path.Combine(_aofFilePath, _aofFileName)))
+            {
+                File.Create(Path.Combine(_aofFilePath, _aofFileName)).Dispose();
             }
         }
 
@@ -31,7 +34,10 @@ namespace oma_redis.Services.Persistance
             using (var fileStream = new FileStream(_aofFilePath, FileMode.Append, FileAccess.Write, FileShare.None))
             {
                 await fileStream.WriteAsync(bytes, 0, bytes.Length, cancellationToken);
+                fileStream.Flush();
+                fileStream.Dispose();
             }
+            
         }
     }
 }
