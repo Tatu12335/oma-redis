@@ -19,7 +19,7 @@ namespace oma_redis.CLI.Commands
             [CommandOption("--port|-p")]
             [Description("The port number to start the server on (Optional), defaults to 6379")]
             [DefaultValue(6379)]
-            public int Port { get; set; }
+            public int port { get; set; }
         }
 
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
@@ -29,25 +29,25 @@ namespace oma_redis.CLI.Commands
 
             try
             {
-                _tcpServer.StartServer(settings.Port);
+                _tcpServer.StartServer(settings.port);
                 _tcpServer.AcceptConnections(cancellationToken);
             }
 
             catch (SocketException soex)
             {
-                AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port: {settings.Port}, SocketErrorCode: {soex.SocketErrorCode}[/]");
+                AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port: {settings.port}, SocketErrorCode: {soex.SocketErrorCode}[/]");
                 return 1;
             }
 
             catch(OperationCanceledException ocex)
             {
-                AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.Port}[/]");
+                AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.port}[/]");
                 return 0;
             }
 
             // Other exceptions are handled by Spectre.Console.Cli
 
-            AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.Port}[/]");
+            AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.port}[/]");
             return 0;
         }
     }
