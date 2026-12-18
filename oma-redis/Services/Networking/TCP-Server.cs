@@ -25,8 +25,10 @@ namespace oma_redis.Services.Networking
         {
             while (!cancellationToken.IsCancellationRequested)
             {
-                using var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken);
-                await _aofWriter.AssembleBulkStringAsync("Hello from oma-redis!", cancellationToken);
+                using (var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken))
+                {
+                  
+                }
             }
 
             tcpSocket.Dispose();
