@@ -4,7 +4,7 @@ using Spectre.Console;
 using Spectre.Console.Cli;
 namespace oma_redis.CLI.Commands
 {
-    public class SetCommand : Command<SetCommand.Settings>
+    public class SetCommand : AsyncCommand<SetCommand.Settings>
     {
         private readonly IAOFWriter _setOperations;
         private readonly RESPSerializer _respSerializer;
