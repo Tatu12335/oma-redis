@@ -21,14 +21,13 @@ namespace oma_redis.CLI.Commands
             [CommandArgument(1, "<value>")]
             public string Value { get; set; }
         }
-        public override int Execute(CommandContext context, Settings settings, CancellationToken cancellationToken)
+        public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
             AnsiConsole.WriteLine($"[blue]Setting key '{settings.Key}' to value '{settings.Value}'[/]");
             try
             {
                 var setCommandBytes = await _respSerializer.AssembleSetBulkStringAsync(settings.Value, settings.Key, cancellationToken);
                 await _setOperations.WriteBytesAsync(setCommandBytes, cancellationToken);
-
                 return 0;
             }
             catch (OperationCanceledException)

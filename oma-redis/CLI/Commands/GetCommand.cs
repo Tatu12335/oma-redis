@@ -17,9 +17,9 @@ namespace oma_redis.CLI.Commands
 
             }
 
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                AnsiConsole.MarkupLine($"[red]❌ Error occurred while getting key '{settings.Key}': {ex.Message}[/]");
+                AnsiConsole.MarkupLine("[yellow]⚠️Operation was canceled.[/]");
                 return 1;
             }
 
