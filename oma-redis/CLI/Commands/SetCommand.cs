@@ -20,7 +20,7 @@ namespace oma_redis.CLI.Commands
         }
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
-            Console.WriteLine($"Setting key '{settings.Key}' to value '{settings.Value}'");
+            AnsiConsole.WriteLine($"[blue]Setting key '{settings.Key}' to value '{settings.Value}'[/]");
             try
             {
                 await _setOperations.AssembleBulkStringAsync(settings.Value, settings.Key, cancellationToken);
