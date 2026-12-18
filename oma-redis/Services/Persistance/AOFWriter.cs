@@ -18,9 +18,9 @@ namespace oma_redis.Services.Persistance
             }
             // This also looks like a obfuscation tactic, but it works so fine, and I don't want to change it
 
-            if (!File.Exists(_aofFilePath))
+            if (!File.Exists(Path.Combine(_aofFilePath)))
             {
-                File.Create(_aofFilePath).Dispose();
+                File.Create(Path.Combine(_aofFilePath)).Dispose();
             }
         }
 
@@ -44,6 +44,7 @@ namespace oma_redis.Services.Persistance
                 await fileStream.WriteAsync(bytes, 0, bytes.Length, cancellationToken);
                 fileStream.Flush();
             }
+            
         }
     }
 }

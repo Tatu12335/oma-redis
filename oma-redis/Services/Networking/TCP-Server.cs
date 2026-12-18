@@ -10,6 +10,11 @@ namespace oma_redis.Services.Networking
         // The same will apply to accepting connections, and handling them. The CLI layer will handle exceptions,
         // and the server layer will focus on the core functionality.
         private Socket tcpSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        private readonly IAOFWriter _aofWriter;
+        public TCP_Server(IAOFWriter aofWriter)
+        {
+            _aofWriter = aofWriter;
+        }
         public void StartServer(int port)
         {
             tcpSocket.Bind(new IPEndPoint(IPAddress.Loopback, port));
@@ -21,6 +26,7 @@ namespace oma_redis.Services.Networking
             while (!cancellationToken.IsCancellationRequested)
             {
                 using var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken);
+                await _aofWriter.AssembleBulkStringAsync("Hello from oma-redis!", cancellationToken);
             }
 
             tcpSocket.Dispose();
