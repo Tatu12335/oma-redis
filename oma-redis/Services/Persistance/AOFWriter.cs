@@ -32,7 +32,7 @@ namespace oma_redis.Services.Persistance
         {
             byte[] valueBytes = Encoding.UTF8.GetBytes(value);
             byte[] keyBytes = Encoding.UTF8.GetBytes(key);
-            string setCommand = $"*3\r\n$3\r\nSET\r\n${valueBytes.Length}\r\n{value}\r\n${keyBytes.Length}\r\n{key}\r\n";
+            string setCommand = $"*3\r\n$3\r\nSET\r\n${keyBytes.Length}\r\n{key}\r\n${valueBytes.Length}\r\n{value}\r\n";
             var setCommandBytes = Encoding.UTF8.GetBytes(setCommand);
             await WriteBytesAsync(setCommandBytes, cancellationToken);
         }
