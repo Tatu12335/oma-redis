@@ -27,7 +27,8 @@ namespace oma_redis.Services.Networking
             {
                 using (var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken))
                 {
-                  
+                    // Remember to not use await in the using statement, because it will dispose the clientSocket before the await is completed.
+
                 }
             }
 

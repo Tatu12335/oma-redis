@@ -39,8 +39,8 @@ namespace oma_redis.Services.Persistance
 
         public async Task WriteBytesAsync(byte[] bytes, CancellationToken cancellationToken)
         {
-            using (var fileStream = new FileStream(_aofFilePath, FileMode.Append, FileAccess.Write, FileShare.None))
-            {
+            // NOTE: No using statement here, because i want to return the fileStream to the caller, so they can dispose it when they are done with it.
+            var fileStream = new FileStream(_aofFilePath, FileMode.Append, FileAccess.Write, FileShare.None);
                 await fileStream.WriteAsync(bytes, 0, bytes.Length, cancellationToken);
                 fileStream.Flush();
             }
