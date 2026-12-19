@@ -1,10 +1,17 @@
-﻿using Spectre.Console;
+﻿using oma_redis.Services.Persistance;
+using Spectre.Console;
 using Spectre.Console.Cli;
 
 namespace oma_redis.CLI.Commands
 {
     public class GetCommand : AsyncCommand<GetCommand.Settings>
     {
+        private readonly AOFReader _aofReader;
+        public GetCommand(AOFReader aofReader)
+        {
+            _aofReader = aofReader;
+        }
+
         public class Settings : CommandSettings
         {
             [CommandArgument(0, "<key>")]
