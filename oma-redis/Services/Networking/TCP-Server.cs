@@ -21,17 +21,15 @@ namespace oma_redis.Services.Networking
         {
             tcpSocket.Bind(new IPEndPoint(IPAddress.Loopback, port));
             tcpSocket.Listen(128);
-            Console.WriteLine(tcpSocket.IsBound);
-            Console.WriteLine(tcpSocket.LocalEndPoint);
-            Console.WriteLine(tcpSocket.ProtocolType);
         }
 
         public async Task AcceptConnections(CancellationToken cancellationToken)
         {
+            
             byte[] recieved = new byte[1024];
             while (!cancellationToken.IsCancellationRequested)
             {
-                using (var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken))
+                using (var clientSocket = await tcpSocket.AcceptAsync(cancellationToken))
                 {
                     // Remember to not use await in the using statement, because it will dispose the clientSocket before the await is completed.
                     clientSocket.Receive(recieved, SocketFlags.None);
