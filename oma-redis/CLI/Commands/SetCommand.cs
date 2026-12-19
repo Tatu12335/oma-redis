@@ -10,8 +10,8 @@ namespace oma_redis.CLI.Commands
         private readonly RESPSerializer _respSerializer;
         public SetCommand(IAOFWriter setOperations, RESPSerializer respSerializer)
         {
-            _setOperations = setOperations;
-            _respSerializer = respSerializer;
+            this._setOperations = setOperations;
+            this._respSerializer = respSerializer;
         }
 
         public class Settings : CommandSettings
@@ -23,7 +23,7 @@ namespace oma_redis.CLI.Commands
         }
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
-            AnsiConsole.WriteLine($"[blue]Setting key '{settings.Key}' to value '{settings.Value}'[/]");
+            AnsiConsole.MarkupLine($"[blue]Setting key '{settings.Key}' to value '{settings.Value}'[/]");
             try
             {
                 var setCommandBytes = await _respSerializer.AssembleSetBulkStringAsync(settings.Value, settings.Key, cancellationToken);
