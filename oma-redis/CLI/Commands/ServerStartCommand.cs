@@ -1,4 +1,5 @@
 ﻿using oma_redis.Interfaces;
+using oma_redis.Services.Networking;
 using Spectre.Console;
 using Spectre.Console.Cli;
 using System.ComponentModel;
@@ -30,7 +31,11 @@ namespace oma_redis.CLI.Commands
             try
             {
                 _tcpServer.StartServer(settings.port);
-                _tcpServer.AcceptConnections(cancellationToken);
+
+                AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.port}[/]");
+                AnsiConsole.MarkupLine($"[blue]✔️ Beginning to listen[/]");
+
+                await _tcpServer.AcceptConnections(cancellationToken);
             }
 
             catch (SocketException soex)
@@ -47,7 +52,6 @@ namespace oma_redis.CLI.Commands
 
             // Other exceptions are handled by Spectre.Console.Cli
 
-            AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.port}[/]");
             return 0;
         }
     }
