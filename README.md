@@ -19,9 +19,8 @@
 ```mermaid
 sequenceDiagram
     participant U as Käyttäjä
-    participant F as Frontend
-    participant B as Backend
-    participant DB as Tietokanta
+    participant C as Command
+
     U->>F: Täyttää lomakkeen
     F->>B: POST /api/tilaus
     B->>DB: Tallentaa tilauksen
