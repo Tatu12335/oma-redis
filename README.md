@@ -14,8 +14,20 @@
 ```dotnet run -- server start --port <PORT_NUMBER>```. On .NET Console
 ## Usage
 	- Connect to the server using a Redis client or telnet.
-	- Use the `SET` command to store key-value pairs in the server.
+	- Use the `SET` command to store key-value pairs in the server.## Dataflow
+## Dataflow
+```mermaid
+sequenceDiagram
+    participant U as Käyttäjä
+    participant C as Command
 
+    U->>F: Täyttää lomakkeen
+    F->>B: POST /api/tilaus
+    B->>DB: Tallentaa tilauksen
+    DB-->>B: OK
+    B-->>F: 201 Created
+    F-->>U: Näyttää vahvistuksen
+```
 ## Stack
 	- .NET 8.0
 # Packages

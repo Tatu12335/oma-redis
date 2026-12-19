@@ -10,7 +10,7 @@ namespace oma_redis.Services.RESP_Encoding
     {
         public async Task<string> ParseBulkStringAsync(byte[] data, CancellationToken cancellationToken)
         {
-
+            return null;
         }
           
     }

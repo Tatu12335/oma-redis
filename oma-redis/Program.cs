@@ -28,7 +28,7 @@ class Program
         services.AddSingleton<RESPSerializer>();
 
         // CLI COMMANDS
-        services.AddTransient<ServerStartCommand>();
+        services.AddSingleton<ServerStartCommand>();
         services.AddSingleton<SetCommand>();
         services.AddSingleton<GetCommand>();
         services.AddSingleton<PingCommand>();
