@@ -5,6 +5,7 @@ using oma_redis.Interfaces;
 using oma_redis.Services.Middleware;
 using oma_redis.Services.Networking;
 using oma_redis.Services.Persistance;
+using oma_redis.Services.RESP_Encoding;
 using Spectre.Console;
 using Spectre.Console.Cli;
 class Program
@@ -18,17 +19,20 @@ class Program
         services.AddSingleton<KeyValueStorage>();
         services.AddSingleton<TypeIdentifier>();
 
-        // INTERFACES
+        // INTERFACES and IMPLEMENTATIONS
         services.AddSingleton<ITCP_Server, TCP_Server>();
         services.AddSingleton<IAOFWriter, AOFWriter>();
 
         // SERVICES
         services.AddSingleton<AOFReader>();
+        services.AddSingleton<RESPSerializer>();
 
         // CLI COMMANDS
         services.AddTransient<ServerStartCommand>();
         services.AddSingleton<SetCommand>();
         services.AddSingleton<GetCommand>();
+        services.AddSingleton<PingCommand>();
+
 
         CancellationTokenSource cts = new CancellationTokenSource();
 
