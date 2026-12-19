@@ -9,7 +9,7 @@ namespace oma_redis.Services.Persistance
         private readonly RESPDeserializer _respDeserializer;
         public AOFReader(RESPDeserializer respDeserializer)
         {
-            _respDeserializer = respDeserializer;
+            this._respDeserializer = respDeserializer;
         }
 
         private readonly string _filePath = Path.Combine

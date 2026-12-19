@@ -9,7 +9,7 @@ namespace oma_redis.CLI.Commands
         private readonly AOFReader _aofReader;
         public GetCommand(AOFReader aofReader)
         {
-            _aofReader = aofReader;
+            this._aofReader = aofReader;
         }
 
         public class Settings : CommandSettings
