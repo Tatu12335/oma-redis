@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="CLI\Commands\" />
     <Folder Include="Services\Networking\" />
   </ItemGroup>
 

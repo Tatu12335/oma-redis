@@ -1,6 +1,4 @@
-﻿using oma_redis.Domain.Storage;
-
-namespace oma_redis.Interfaces
+﻿namespace oma_redis.Interfaces
 {
     public interface IAOFWriter
     {

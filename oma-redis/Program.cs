@@ -1,8 +1,12 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using oma_redis.CLI.Commands;
+using oma_redis.Domain.Storage;
 using oma_redis.Interfaces;
 using oma_redis.Services.Middleware;
 using oma_redis.Services.Networking;
+using oma_redis.Services.Persistance;
+using oma_redis.Services.RESP_Encoding;
+using Spectre.Console;
 using Spectre.Console.Cli;
 class Program
 {
@@ -10,9 +14,26 @@ class Program
     {
         var services = new ServiceCollection();
 
+
+        // DOMAIN OBJECTS
+        services.AddSingleton<KeyValueStorage>();
+        services.AddSingleton<TypeIdentifier>();
+
+        // INTERFACES and IMPLEMENTATIONS
         services.AddSingleton<ITCP_Server, TCP_Server>();
-        services.AddSingleton<ServerStartCommand>();
-        services.AddTransient<SetCommand>();
+        services.AddSingleton<IAOFWriter, AOFWriter>();
+
+        // SERVICES
+        services.AddSingleton<AOFReader>();
+        services.AddSingleton<RESPSerializer>();
+
+        // CLI COMMANDS
+        services.AddTransient<ServerStartCommand>();
+        services.AddSingleton<SetCommand>();
+        services.AddSingleton<GetCommand>();
+        services.AddSingleton<PingCommand>();
+
+
         CancellationTokenSource cts = new CancellationTokenSource();
 
         Console.CancelKeyPress += (_, e) =>
@@ -29,8 +50,18 @@ class Program
             config.SetApplicationName("oma-redis");
             config.AddCommand<ServerStartCommand>("start-server");
             config.AddCommand<SetCommand>("set");
-        });
+            config.AddCommand<GetCommand>("get");
 
+            config.SetExceptionHandler((ex, context) =>
+            {
+                AnsiConsole.MarkupLine($"[red]error:[/] {Markup.Escape(ex.Message)}");
+
+#if DEBUG
+                AnsiConsole.WriteException(ex, ExceptionFormats.ShortenEverything | ExceptionFormats.ShowLinks);
+#endif
+                return 1;
+            });
+        });
         return await ui.RunAsync(args, cts.Token);
     }
 }
