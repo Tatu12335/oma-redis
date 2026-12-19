@@ -1,10 +1,17 @@
-﻿using Spectre.Console;
+﻿using oma_redis.Services.Persistance;
+using Spectre.Console;
 using Spectre.Console.Cli;
 
 namespace oma_redis.CLI.Commands
 {
     public class GetCommand : AsyncCommand<GetCommand.Settings>
     {
+        private readonly AOFReader _aofReader;
+        public GetCommand(AOFReader aofReader)
+        {
+            _aofReader = aofReader;
+        }
+
         public class Settings : CommandSettings
         {
             [CommandArgument(0, "<key>")]
@@ -17,9 +24,9 @@ namespace oma_redis.CLI.Commands
 
             }
 
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                AnsiConsole.MarkupLine($"[red]❌ Error occurred while getting key '{settings.Key}': {ex.Message}[/]");
+                AnsiConsole.MarkupLine("[yellow]⚠️Operation was canceled.[/]");
                 return 1;
             }
 

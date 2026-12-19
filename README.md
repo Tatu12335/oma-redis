@@ -15,3 +15,16 @@
 ## Usage
 	- Connect to the server using a Redis client or telnet.
 	- Use the `SET` command to store key-value pairs in the server.
+
+## Stack
+	- .NET 8.0
+# Packages
+	- Spectre.Console.Cli & Spectre.Console
+	- Microsoft.extensions.DependencyInjection
+	- StackExchange.redis
+
+## Tests
+
+## What have i learned
+
+## Future plans

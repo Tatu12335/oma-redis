@@ -24,19 +24,6 @@ namespace oma_redis.Services.Persistance
             }
         }
 
-        public int GetLengthOfBulkString(string value)
-        {
-            return Encoding.UTF8.GetBytes(value).Length;
-        }
-        public async Task AssembleBulkStringAsync(string value, string key, CancellationToken cancellationToken)
-        {
-            byte[] valueBytes = Encoding.UTF8.GetBytes(value);
-            byte[] keyBytes = Encoding.UTF8.GetBytes(key);
-            string setCommand = $"*3\r\n$3\r\nSET\r\n${keyBytes.Length}\r\n{key}\r\n${valueBytes.Length}\r\n{value}\r\n";
-            var setCommandBytes = Encoding.UTF8.GetBytes(setCommand);
-            await WriteBytesAsync(setCommandBytes, cancellationToken);
-        }
-
         public async Task WriteBytesAsync(byte[] bytes, CancellationToken cancellationToken)
         {
             using (var fileStream = new FileStream(_aofFilePath, FileMode.Append, FileAccess.Write, FileShare.None))
@@ -44,7 +31,6 @@ namespace oma_redis.Services.Persistance
                 await fileStream.WriteAsync(bytes, 0, bytes.Length, cancellationToken);
                 fileStream.Flush();
             }
-            
         }
     }
 }
