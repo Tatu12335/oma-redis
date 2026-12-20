@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="oma-redis.csproj" />
+  <Project Path="../Client/Client.csproj" Id="c7f56df5-6e71-4e2d-84e7-b9d69875830f" />
+  <Project Path="../Protocol/Protocol.csproj" Id="d05b8407-b659-4316-9bfb-d337d5d0f43d" />
+  <Project Path="../ServiceCollector/ServiceCollector.csproj" Id="6753d913-2ffd-47d3-aab0-6f55b53c9e53" />
+  <Project Path="Server.csproj" />
 </Solution>

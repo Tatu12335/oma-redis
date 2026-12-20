@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using oma_redis.CLI.Commands;
 using oma_redis.Domain.Storage;
 using oma_redis.Interfaces;
 using oma_redis.Services.Middleware;
@@ -7,6 +6,7 @@ using oma_redis.Services.Networking;
 using oma_redis.Services.Persistance;
 using oma_redis.Services.RESP_Encoding;
 using Spectre.Console;
+using
 using Spectre.Console.Cli;
 class Program
 {
@@ -29,12 +29,6 @@ class Program
         services.AddSingleton<RESPDeserializer>();
         services.AddSingleton<OnServerStart>();
 
-        // CLI COMMANDS
-        services.AddSingleton<ServerStartCommand>();
-        services.AddSingleton<SetCommand>();
-        services.AddSingleton<GetCommand>();
-        services.AddSingleton<PingCommand>();
-
 
         CancellationTokenSource cts = new CancellationTokenSource();
 
@@ -51,8 +45,6 @@ class Program
         {
             config.SetApplicationName("oma-redis");
             config.AddCommand<ServerStartCommand>("start-server");
-            config.AddCommand<SetCommand>("set");
-            config.AddCommand<GetCommand>("get");
 
             config.SetExceptionHandler((ex, context) =>
             {

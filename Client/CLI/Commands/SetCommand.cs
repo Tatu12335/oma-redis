@@ -6,11 +6,9 @@ namespace oma_redis.CLI.Commands
 {
     public class SetCommand : AsyncCommand<SetCommand.Settings>
     {
-        private readonly IAOFWriter _setOperations;
         private readonly RESPSerializer _respSerializer;
-        public SetCommand(IAOFWriter setOperations, RESPSerializer respSerializer)
+        public SetCommand(RESPSerializer respSerializer)
         {
-            this._setOperations = setOperations;
             this._respSerializer = respSerializer;
         }
 
@@ -28,7 +26,7 @@ namespace oma_redis.CLI.Commands
             {
                 // Sorry for that the value and the key are in a odd order
                 var setCommandBytes = await _respSerializer.AssembleSetBulkStringAsync(settings.Value, settings.Key, cancellationToken);
-                await _setOperations.WriteBytesAsync(setCommandBytes, cancellationToken);
+
                 return 0;
             }
             catch (OperationCanceledException)
