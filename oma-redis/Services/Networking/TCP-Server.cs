@@ -2,7 +2,6 @@
 using Server.Services.Persistance;
 using System.Net;
 using System.Net.Sockets;
-using System.Runtime.CompilerServices;
 
 namespace Server.Services.Networking
 {
@@ -28,7 +27,7 @@ namespace Server.Services.Networking
 
         public async Task AcceptConnectionsAsync(CancellationToken cancellationToken)
         {
-            
+
             byte[] recieved = new byte[1024];
             while (!cancellationToken.IsCancellationRequested)
             {
@@ -38,12 +37,12 @@ namespace Server.Services.Networking
                     clientSocket.Receive(recieved, SocketFlags.None);
                 }
                 // this is just a temp loop for looking throught the given bytes
-                for(int i = 0; i < recieved.Length; i++)
+                for (int i = 0; i < recieved.Length; i++)
                 {
                     Console.WriteLine(recieved[i] + "\t");
                 }
             }
-            
+
             tcpSocket.Dispose();
         }
 

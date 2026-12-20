@@ -1,5 +1,4 @@
 ﻿using Server.Interfaces;
-using Server.Services.Networking;
 using Spectre.Console;
 using Spectre.Console.Cli;
 using System.ComponentModel;
@@ -12,7 +11,7 @@ namespace Server.ServerCommands
         private readonly ITCP_Server _tcpServer;
         public ServerStartCommand(ITCP_Server tcpServer)
         {
-           this._tcpServer = tcpServer;
+            this._tcpServer = tcpServer;
         }
 
         public class Settings : CommandSettings
@@ -43,8 +42,8 @@ namespace Server.ServerCommands
                 AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port: {settings.port}, SocketErrorCode: {soex.SocketErrorCode}[/]");
                 return 1;
             }
-           
-            catch(OperationCanceledException)
+
+            catch (OperationCanceledException)
             {
                 AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.port}[/]");
                 return 0;

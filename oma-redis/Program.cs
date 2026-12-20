@@ -1,12 +1,12 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Protocol.RESP_Encoding;
 using Server.Domain.Storage;
 using Server.Interfaces;
 using Server.Middleware;
+using Server.ServerCommands;
 using Server.Services;
 using Server.Services.Networking;
 using Server.Services.Persistance;
-using Protocol.RESP_Encoding;
-using Server.ServerCommands;
 using Spectre.Console;
 using Spectre.Console.Cli;
 namespace Server
@@ -48,6 +48,8 @@ namespace Server
             {
                 config.SetApplicationName("oma-redis");
                 config.AddCommand<ServerStartCommand>("start-server");
+            });
+
             ui.Configure(config =>
             {
                 config.SetApplicationName("oma-redis-server");
@@ -63,6 +65,10 @@ namespace Server
                     return 1;
                 });
             });
+            
+            
+                
+
             return await ui.RunAsync(args, cts.Token);
         }
     }

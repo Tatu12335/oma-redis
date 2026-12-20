@@ -11,7 +11,7 @@ namespace Client
 
             Console.CancelKeyPress += (_, e) =>
             {
-                e.Cancel = true; 
+                e.Cancel = true;
                 cancellationTokenSource.Cancel();
             };
 
@@ -20,7 +20,7 @@ namespace Client
             {
                 config.SetApplicationName("oma-redis-CLI");
                 config.AddCommand<PingCommand>("");
-                
+
             });
 
             return await app.RunAsync(args, cancellationTokenSource.Token);
