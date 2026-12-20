@@ -9,19 +9,19 @@ namespace oma_redis.CLI.Commands
         private readonly AOFReader _aofReader;
         public GetCommand(AOFReader aofReader)
         {
-            _aofReader = aofReader;
+            this._aofReader = aofReader;
         }
 
         public class Settings : CommandSettings
         {
             [CommandArgument(0, "<key>")]
-            public string Key { get; set; }
+            required public string Key { get; set; }
         }
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
             try
             {
-
+                await _aofReader.Deserilize(cancellationToken);
             }
 
             catch (OperationCanceledException)

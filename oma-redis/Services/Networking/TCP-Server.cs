@@ -1,6 +1,7 @@
 ﻿using oma_redis.Interfaces;
 using System.Net;
 using System.Net.Sockets;
+using System.Runtime.CompilerServices;
 
 namespace oma_redis.Services.Networking
 {
@@ -13,20 +14,22 @@ namespace oma_redis.Services.Networking
         private readonly IAOFWriter _aofWriter;
         public TCP_Server(IAOFWriter aofWriter)
         {
-            _aofWriter = aofWriter;
+            this._aofWriter = aofWriter;
         }
+
         public void StartServer(int port)
         {
             tcpSocket.Bind(new IPEndPoint(IPAddress.Loopback, port));
-            tcpSocket.Listen(128);      
+            tcpSocket.Listen(128);
         }
 
         public async Task AcceptConnections(CancellationToken cancellationToken)
         {
+            
             byte[] recieved = new byte[1024];
             while (!cancellationToken.IsCancellationRequested)
             {
-                using (var clientSocket = await tcpSocket.AcceptAsync(tcpSocket, cancellationToken))
+                using (var clientSocket = await tcpSocket.AcceptAsync(cancellationToken))
                 {
                     // Remember to not use await in the using statement, because it will dispose the clientSocket before the await is completed.
                     clientSocket.Receive(recieved, SocketFlags.None);
@@ -37,7 +40,7 @@ namespace oma_redis.Services.Networking
                     Console.WriteLine(recieved[i] + "\t");
                 }
             }
-    
+            
             tcpSocket.Dispose();
         }
 

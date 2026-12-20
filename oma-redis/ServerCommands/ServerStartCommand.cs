@@ -12,7 +12,7 @@ namespace oma_redis.CLI.Commands
         private readonly ITCP_Server _tcpServer;
         public ServerStartCommand(ITCP_Server tcpServer)
         {
-            _tcpServer = tcpServer;
+           this._tcpServer = tcpServer;
         }
 
         public class Settings : CommandSettings
@@ -44,7 +44,7 @@ namespace oma_redis.CLI.Commands
                 return 1;
             }
            
-            catch(OperationCanceledException ocex)
+            catch(OperationCanceledException)
             {
                 AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.port}[/]");
                 return 0;
