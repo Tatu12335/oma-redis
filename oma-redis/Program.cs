@@ -26,6 +26,8 @@ class Program
         // SERVICES
         services.AddSingleton<AOFReader>();
         services.AddSingleton<RESPSerializer>();
+        services.AddSingleton<RESPDeserializer>();
+        services.AddSingleton<OnServerStart>();
 
         // CLI COMMANDS
         services.AddSingleton<ServerStartCommand>();

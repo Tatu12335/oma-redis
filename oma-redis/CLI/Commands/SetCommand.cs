@@ -26,6 +26,7 @@ namespace oma_redis.CLI.Commands
             AnsiConsole.MarkupLine($"[blue]Setting key '{settings.Key}' to value '{settings.Value}'[/]");
             try
             {
+                // Sorry for that the value and the key are in a odd order
                 var setCommandBytes = await _respSerializer.AssembleSetBulkStringAsync(settings.Value, settings.Key, cancellationToken);
                 await _setOperations.WriteBytesAsync(setCommandBytes, cancellationToken);
                 return 0;
