@@ -41,10 +41,10 @@ class Program
 
         var ui = new CommandApp(registrar);
 
-        ui.Configure(config =>
-        {
-            config.SetApplicationName("oma-redis");
-            config.AddCommand<ServerStartCommand>("start-server");
+            ui.Configure(config =>
+            {
+                config.SetApplicationName("oma-redis-server");
+                config.AddCommand<ServerStartCommand>("start-server");
 
             config.SetExceptionHandler((ex, context) =>
             {

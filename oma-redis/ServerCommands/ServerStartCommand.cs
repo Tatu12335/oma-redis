@@ -35,7 +35,7 @@ namespace oma_redis.CLI.Commands
                 AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.port}[/]");
                 AnsiConsole.MarkupLine($"[blue]✔️ Beginning to listen[/]");
 
-                await _tcpServer.AcceptConnections(cancellationToken);
+                await _tcpServer.AcceptConnectionsAsync(cancellationToken);
             }
 
             catch (SocketException soex)

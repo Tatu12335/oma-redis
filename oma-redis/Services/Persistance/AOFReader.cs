@@ -8,12 +8,6 @@ namespace oma_redis.Services.Persistance
 {
     public class AOFReader
     {
-        private readonly RESPDeserializer _respDeserializer;
-        public AOFReader(RESPDeserializer respDeserializer)
-        {
-            this._respDeserializer = respDeserializer;
-        }
-
         private readonly string _filePath = Path.Combine
             (Environment.GetFolderPath
             (Environment.SpecialFolder.LocalApplicationData)
@@ -32,11 +26,6 @@ namespace oma_redis.Services.Persistance
                 AnsiConsole.MarkupLine("[yellow]⚠️AOF file does not exist. Creating file...[/]");
                 File.Create(Path.Combine(_filePath)).Dispose();
             }
-        }
-        public async Task Deserilize(CancellationToken cancellationToken)
-        {
-            var bytes = await ReadBytesAsync(cancellationToken);
-            _respDeserializer.ParseBulkStringAsync(bytes);
         }
         public async Task<byte[]> ReadBytesAsync(CancellationToken cancellationToken)
         {
