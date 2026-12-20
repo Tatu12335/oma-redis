@@ -1,4 +1,4 @@
-﻿using oma_redis.Interfaces;
+﻿using Server.Interfaces;
 using System.Net;
 using System.Net.Sockets;
 using System.Runtime.CompilerServices;

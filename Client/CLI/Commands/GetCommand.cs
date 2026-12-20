@@ -16,7 +16,7 @@ namespace Client.CLI.Commands
         {
             try
             {
-                await _aofReader.Deserilize(cancellationToken);
+
             }
 
             catch (OperationCanceledException)

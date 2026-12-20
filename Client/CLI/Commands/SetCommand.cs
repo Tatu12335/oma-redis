@@ -1,5 +1,4 @@
-﻿using oma_redis.Interfaces;
-using oma_redis.Services.RESP_Encoding;
+﻿using Protocol.RESP_Encoding;
 using Spectre.Console;
 using Spectre.Console.Cli;
 namespace Client.CLI.Commands

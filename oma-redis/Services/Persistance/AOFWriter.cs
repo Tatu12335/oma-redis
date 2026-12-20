@@ -1,4 +1,4 @@
-﻿using oma_redis.Interfaces;
+﻿using Server.Interfaces;
 using System.Text;
 
 namespace Server.Services.Persistance

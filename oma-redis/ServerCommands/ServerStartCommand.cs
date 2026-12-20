@@ -1,11 +1,11 @@
-﻿using oma_redis.Interfaces;
-using oma_redis.Services.Networking;
+﻿using Server.Interfaces;
+using Server.Services.Networking;
 using Spectre.Console;
 using Spectre.Console.Cli;
 using System.ComponentModel;
 using System.Net.Sockets;
 
-namespace Server.CLI.Commands
+namespace Server.ServerCommands
 {
     public class ServerStartCommand : AsyncCommand<ServerStartCommand.Settings>
     {

@@ -2,11 +2,12 @@
 using Server.Domain.Storage;
 using Server.Interfaces;
 using Server.Middleware;
+using Server.Services;
 using Server.Services.Networking;
 using Server.Services.Persistance;
 using Protocol.RESP_Encoding;
+using Server.ServerCommands;
 using Spectre.Console;
-using Server
 using Spectre.Console.Cli;
 namespace Server
 {
@@ -46,7 +47,7 @@ namespace Server
             ui.Configure(config =>
             {
                 config.SetApplicationName("oma-redis");
-                config.AddCommand<serversta>("start-server");
+                config.AddCommand<ServerStartCommand>("start-server");
 
                 config.SetExceptionHandler((ex, context) =>
                 {
