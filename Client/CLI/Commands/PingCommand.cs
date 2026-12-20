@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace oma_redis.CLI.Commands
+namespace Client.CLI.Commands
 {
     public class PingCommand : AsyncCommand<PingCommand.Settings>
     {

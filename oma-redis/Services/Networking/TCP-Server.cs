@@ -1,9 +1,10 @@
-﻿using oma_redis.Interfaces;
+﻿using Server.Interfaces;
+using Server.Services.Persistance;
 using System.Net;
 using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 
-namespace oma_redis.Services.Networking
+namespace Server.Services.Networking
 {
     public class TCP_Server : ITCP_Server
     {
@@ -12,9 +13,11 @@ namespace oma_redis.Services.Networking
         // and the server layer will focus on the core functionality.
         private Socket tcpSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         private readonly IAOFWriter _aofWriter;
-        public TCP_Server(IAOFWriter aofWriter)
+        private readonly AOFReader _aofReader;
+        public TCP_Server(IAOFWriter aofWriter, AOFReader aofReader)
         {
             this._aofWriter = aofWriter;
+            this._aofReader = aofReader;
         }
 
         public void StartServer(int port)
@@ -23,7 +26,7 @@ namespace oma_redis.Services.Networking
             tcpSocket.Listen(128);
         }
 
-        public async Task AcceptConnections(CancellationToken cancellationToken)
+        public async Task AcceptConnectionsAsync(CancellationToken cancellationToken)
         {
             
             byte[] recieved = new byte[1024];

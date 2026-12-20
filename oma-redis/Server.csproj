@@ -21,7 +21,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Protocol\Protocol.csproj" />
-    <ProjectReference Include="..\ServiceCollector\ServiceCollector.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,8 +1,7 @@
-﻿using oma_redis.Interfaces;
-using oma_redis.Services.RESP_Encoding;
+﻿using Protocol.RESP_Encoding;
 using Spectre.Console;
 using Spectre.Console.Cli;
-namespace oma_redis.CLI.Commands
+namespace Client.CLI.Commands
 {
     public class SetCommand : AsyncCommand<SetCommand.Settings>
     {
