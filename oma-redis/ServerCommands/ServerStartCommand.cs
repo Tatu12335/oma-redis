@@ -44,7 +44,7 @@ namespace oma_redis.CLI.Commands
                 return 1;
             }
            
-            catch(OperationCanceledException ocex)
+            catch(OperationCanceledException)
             {
                 AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.port}[/]");
                 return 0;
