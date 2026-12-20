@@ -1,16 +1,11 @@
-﻿using oma_redis.Services.Persistance;
+﻿
 using Spectre.Console;
 using Spectre.Console.Cli;
 
-namespace oma_redis.CLI.Commands
+namespace Client.CLI.Commands
 {
     public class GetCommand : AsyncCommand<GetCommand.Settings>
     {
-        private readonly AOFReader _aofReader;
-        public GetCommand(AOFReader aofReader)
-        {
-            this._aofReader = aofReader;
-        }
 
         public class Settings : CommandSettings
         {
@@ -21,7 +16,7 @@ namespace oma_redis.CLI.Commands
         {
             try
             {
-                await _aofReader.Deserilize(cancellationToken);
+
             }
 
             catch (OperationCanceledException)

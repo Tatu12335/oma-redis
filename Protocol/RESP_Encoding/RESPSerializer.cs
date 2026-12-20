@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace oma_redis.Services.RESP_Encoding
+namespace Protocol.RESP_Encoding
 {
     public class RESPSerializer
     {

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Concurrent;
 
-namespace oma_redis.Domain.Storage
+namespace Server.Domain.Storage
 {
     public class KeyValueStorage
     {

@@ -1,61 +1,65 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using oma_redis.Domain.Storage;
-using oma_redis.Interfaces;
-using oma_redis.Services.Middleware;
-using oma_redis.Services.Networking;
-using oma_redis.Services.Persistance;
-using oma_redis.Services.RESP_Encoding;
+using Server.Domain.Storage;
+using Server.Interfaces;
+using Server.Middleware;
+using Server.Services;
+using Server.Services.Networking;
+using Server.Services.Persistance;
+using Protocol.RESP_Encoding;
+using Server.ServerCommands;
 using Spectre.Console;
-using
 using Spectre.Console.Cli;
-class Program
+namespace Server
 {
-    static async Task<int> Main(string[] args)
+    class Program
     {
-        var services = new ServiceCollection();
-
-
-        // DOMAIN OBJECTS
-        services.AddSingleton<KeyValueStorage>();
-        services.AddSingleton<TypeIdentifier>();
-
-        // INTERFACES and IMPLEMENTATIONS
-        services.AddSingleton<ITCP_Server, TCP_Server>();
-        services.AddSingleton<IAOFWriter, AOFWriter>();
-
-        // SERVICES
-        services.AddSingleton<AOFReader>();
-        services.AddSingleton<RESPSerializer>();
-        services.AddSingleton<RESPDeserializer>();
-        services.AddSingleton<OnServerStart>();
-
-
-        CancellationTokenSource cts = new CancellationTokenSource();
-
-        Console.CancelKeyPress += (_, e) =>
+        static async Task<int> Main(string[] args)
         {
-            e.Cancel = true;
-            cts.Cancel();
-        };
-        var registrar = new TypeRegistrar(services);
+            var services = new ServiceCollection();
 
-        var ui = new CommandApp(registrar);
 
-        ui.Configure(config =>
-        {
-            config.SetApplicationName("oma-redis");
-            config.AddCommand<ServerStartCommand>("start-server");
+            // DOMAIN OBJECTS
+            services.AddSingleton<KeyValueStorage>();
+            services.AddSingleton<TypeIdentifier>();
 
-            config.SetExceptionHandler((ex, context) =>
+            // INTERFACES and IMPLEMENTATIONS
+            services.AddSingleton<ITCP_Server, TCP_Server>();
+            services.AddSingleton<IAOFWriter, AOFWriter>();
+
+            // SERVICES
+            services.AddSingleton<AOFReader>();
+            services.AddSingleton<RESPSerializer>();
+            services.AddSingleton<RESPDeserializer>();
+            services.AddSingleton<OnServerStart>();
+
+
+            CancellationTokenSource cts = new CancellationTokenSource();
+
+            Console.CancelKeyPress += (_, e) =>
             {
-                AnsiConsole.MarkupLine($"[red]error:[/] {Markup.Escape(ex.Message)}");
+                e.Cancel = true;
+                cts.Cancel();
+            };
+            var registrar = new TypeRegistrar(services);
+
+            var ui = new CommandApp(registrar);
+
+            ui.Configure(config =>
+            {
+                config.SetApplicationName("oma-redis");
+                config.AddCommand<ServerStartCommand>("start-server");
+
+                config.SetExceptionHandler((ex, context) =>
+                {
+                    AnsiConsole.MarkupLine($"[red]error:[/] {Markup.Escape(ex.Message)}");
 
 #if DEBUG
-                AnsiConsole.WriteException(ex, ExceptionFormats.ShortenEverything | ExceptionFormats.ShowLinks);
+                    AnsiConsole.WriteException(ex, ExceptionFormats.ShortenEverything | ExceptionFormats.ShowLinks);
 #endif
-                return 1;
+                    return 1;
+                });
             });
-        });
-        return await ui.RunAsync(args, cts.Token);
+            return await ui.RunAsync(args, cts.Token);
+        }
     }
 }
