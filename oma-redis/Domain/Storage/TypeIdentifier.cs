@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace oma_redis.Domain.Storage
+namespace Server.Domain.Storage
 {
     public class TypeIdentifier
     {

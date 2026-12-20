@@ -1,7 +1,7 @@
-﻿using oma_redis.Interfaces;
+﻿using Server.Interfaces;
 using System.Text;
 
-namespace oma_redis.Services.Persistance
+namespace Server.Services.Persistance
 {
     public class AOFWriter : IAOFWriter
     {
