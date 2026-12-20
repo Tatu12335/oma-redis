@@ -1,4 +1,5 @@
 ﻿using Client.CLI.Commands;
+using Spectre.Console;
 using Spectre.Console.Cli;
 
 namespace Client
@@ -20,6 +21,15 @@ namespace Client
             {
                 config.SetApplicationName("oma-redis-CLI");
                 config.AddCommand<PingCommand>("");
+                config.SetExceptionHandler((ex, context) =>
+                {
+                    AnsiConsole.MarkupLine($"[red]error:[/] {Markup.Escape(ex.Message)}");
+
+#if DEBUG
+                    AnsiConsole.WriteException(ex, ExceptionFormats.ShortenEverything | ExceptionFormats.ShowLinks);
+#endif
+                    return 1;
+                });
 
             });
 
