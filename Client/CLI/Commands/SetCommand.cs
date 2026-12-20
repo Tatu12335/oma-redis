@@ -31,11 +31,11 @@ namespace Client.CLI.Commands
             catch (OperationCanceledException)
             {
                 AnsiConsole.MarkupLine("[yellow]⚠️Operation was canceled.[/]");
-                return 1; 
+                return 1;
             }
-         
-            
+
+
         }
-    
+
     }
 }

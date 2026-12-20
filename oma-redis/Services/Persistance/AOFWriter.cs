@@ -1,5 +1,4 @@
 ﻿using Server.Interfaces;
-using System.Text;
 
 namespace Server.Services.Persistance
 {
@@ -12,7 +11,7 @@ namespace Server.Services.Persistance
         // The upper looks like a obfuscation tactic xd, but it works so fine
         public AOFWriter()
         {
-            if(!Directory.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "oma_redis")))
+            if (!Directory.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "oma_redis")))
             {
                 Directory.CreateDirectory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "oma_redis"));
             }

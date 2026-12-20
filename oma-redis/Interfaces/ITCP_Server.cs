@@ -1,6 +1,4 @@
-﻿using System.Net.Sockets;
-
-namespace Server.Interfaces
+﻿namespace Server.Interfaces
 {
     public interface ITCP_Server
     {
