@@ -1,18 +1,17 @@
-﻿using oma_redis.Interfaces;
-using oma_redis.Services.Networking;
+﻿using Server.Interfaces;
 using Spectre.Console;
 using Spectre.Console.Cli;
 using System.ComponentModel;
 using System.Net.Sockets;
 
-namespace oma_redis.CLI.Commands
+namespace Server.ServerCommands
 {
     public class ServerStartCommand : AsyncCommand<ServerStartCommand.Settings>
     {
         private readonly ITCP_Server _tcpServer;
         public ServerStartCommand(ITCP_Server tcpServer)
         {
-           this._tcpServer = tcpServer;
+            this._tcpServer = tcpServer;
         }
 
         public class Settings : CommandSettings
@@ -35,7 +34,7 @@ namespace oma_redis.CLI.Commands
                 AnsiConsole.MarkupLine($"[green]✔️ Server started on port {settings.port}[/]");
                 AnsiConsole.MarkupLine($"[blue]✔️ Beginning to listen[/]");
 
-                await _tcpServer.AcceptConnections(cancellationToken);
+                await _tcpServer.AcceptConnectionsAsync(cancellationToken);
             }
 
             catch (SocketException soex)
@@ -43,8 +42,8 @@ namespace oma_redis.CLI.Commands
                 AnsiConsole.MarkupLine($"[red]❌ Failed to start server on port: {settings.port}, SocketErrorCode: {soex.SocketErrorCode}[/]");
                 return 1;
             }
-           
-            catch(OperationCanceledException)
+
+            catch (OperationCanceledException)
             {
                 AnsiConsole.MarkupLine($"[yellow]⚠️ Server stopped accepting connections on port: {settings.port}[/]");
                 return 0;

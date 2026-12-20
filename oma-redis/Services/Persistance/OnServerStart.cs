@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace oma_redis.Services.Persistance
+﻿namespace Server.Services.Persistance
 {
     public class OnServerStart
     {
@@ -20,7 +13,7 @@ namespace oma_redis.Services.Persistance
             if (!Directory.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "oma_redis")))
             {
                 throw new DirectoryNotFoundException("⚠️Warning: DirectoryNotFound");
-               
+
             }
             // This also looks like a obfuscation tactic, but it works so fine, and I don't want to change it
 
@@ -32,8 +25,8 @@ namespace oma_redis.Services.Persistance
 
         public async Task RecoverStateFromAOF(CancellationToken cancellationToken)
         {
-            using (var fS = new FileStream(_aofFilePath, FileMode.Append, FileAccess.Read, FileShare.None));
-            
+            using (var fS = new FileStream(_aofFilePath, FileMode.Append, FileAccess.Read, FileShare.None)) ;
+
 
         }
     }

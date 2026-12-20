@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Spectre.Console.Cli;
 
-namespace oma_redis.Services.Middleware
+namespace Server.Middleware
 {
     public class TypeRegistrar : ITypeRegistrar
     {

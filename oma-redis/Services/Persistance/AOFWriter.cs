@@ -1,7 +1,6 @@
-﻿using oma_redis.Interfaces;
-using System.Text;
+﻿using Server.Interfaces;
 
-namespace oma_redis.Services.Persistance
+namespace Server.Services.Persistance
 {
     public class AOFWriter : IAOFWriter
     {
@@ -12,7 +11,7 @@ namespace oma_redis.Services.Persistance
         // The upper looks like a obfuscation tactic xd, but it works so fine
         public AOFWriter()
         {
-            if(!Directory.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "oma_redis")))
+            if (!Directory.Exists(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "oma_redis")))
             {
                 Directory.CreateDirectory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "oma_redis"));
             }

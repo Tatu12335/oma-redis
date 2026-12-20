@@ -3,7 +3,7 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
-    <RootNamespace>oma_redis</RootNamespace>
+    <RootNamespace>Server</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -21,7 +21,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Protocol\Protocol.csproj" />
-    <ProjectReference Include="..\ServiceCollector\ServiceCollector.csproj" />
   </ItemGroup>
 
 </Project>

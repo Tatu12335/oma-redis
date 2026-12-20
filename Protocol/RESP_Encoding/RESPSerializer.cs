@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text;
 
-namespace oma_redis.Services.RESP_Encoding
+namespace Protocol.RESP_Encoding
 {
     public class RESPSerializer
     {
