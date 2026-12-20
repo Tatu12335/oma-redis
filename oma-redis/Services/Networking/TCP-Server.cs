@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 
-namespace oma_redis.Services.Networking
+namespace Server.Services.Networking
 {
     public class TCP_Server : ITCP_Server
     {

@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
-namespace oma_redis.Services.Persistance
+namespace Service.Services.Persistance
 {
     public class AOFReader
     {

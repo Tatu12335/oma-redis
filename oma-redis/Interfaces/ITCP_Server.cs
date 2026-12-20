@@ -1,6 +1,6 @@
 ﻿using System.Net.Sockets;
 
-namespace oma_redis.Interfaces
+namespace Server.Interfaces
 {
     public interface ITCP_Server
     {

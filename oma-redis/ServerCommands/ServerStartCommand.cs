@@ -5,7 +5,7 @@ using Spectre.Console.Cli;
 using System.ComponentModel;
 using System.Net.Sockets;
 
-namespace oma_redis.CLI.Commands
+namespace Server.CLI.Commands
 {
     public class ServerStartCommand : AsyncCommand<ServerStartCommand.Settings>
     {
