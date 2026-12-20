@@ -7,34 +7,28 @@
 	- String
 ## Getting started
 	- Clone the repository
-	- Build the project using .NET SDK 8.0
-	- Run the server using the command line interface (CLI) with the command 
-	
-	
-```dotnet run -- server start --port <PORT_NUMBER>```. On .NET Console
+	- Build the projects (Client, Server, Protocol, & ServiceCollector)  using .NET SDK 8.0
+	- Run the server using the command line interface (.NET CLI) where the Server.csproj is located with the command 
+```dotnet run -- server start --port <PORT_NUMBER>```.
 ## Usage
-	- Connect to the server using a Redis client or telnet.
-	- Use the `SET` command to store key-value pairs in the server.## Dataflow
+	- Move to the folder that holds Client.csproj
+	- Run the command
+``` dotnet run -- set <key> <value> ```
+
 ## Dataflow
 ```mermaid
 sequenceDiagram
-    participant U as K‰ytt‰j‰
+    participant U as User
     participant C as Command
-
-    U->>F: T‰ytt‰‰ lomakkeen
-    F->>B: POST /api/tilaus
-    B->>DB: Tallentaa tilauksen
-    DB-->>B: OK
-    B-->>F: 201 Created
-    F-->>U: N‰ytt‰‰ vahvistuksen
 ```
 ## Stack
 	- .NET 8.0
 # Packages
 	- Spectre.Console.Cli & Spectre.Console
 	- Microsoft.extensions.DependencyInjection
-	- StackExchange.redis
-
+##	Design decisions
+	- In the middle of the project, decided to refactor client, server, protocol, and the "ServiceCollector" (In the lack of a better word), 
+	  to smaller projects inside the solution.
 ## Tests
 
 ## What have i learned
