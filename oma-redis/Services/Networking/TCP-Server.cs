@@ -27,22 +27,23 @@ namespace Server.Services.Networking
 
         public async Task AcceptConnectionsAsync(CancellationToken cancellationToken)
         {
-
-            byte[] recieved = new byte[1024];
+            byte[] receivedBytes = new byte[1024];
+            MemoryStream memoryStream = new MemoryStream();
             while (!cancellationToken.IsCancellationRequested)
             {
                 using (var clientSocket = await tcpSocket.AcceptAsync(cancellationToken))
                 {
                     // Remember to not use await in the using statement, because it will dispose the clientSocket before the await is completed.
-                    clientSocket.Receive(recieved, SocketFlags.None);
+                    int receivedCount = clientSocket.Receive(receivedBytes ,SocketFlags.None);
+                    memoryStream.Write(receivedBytes, 0, receivedCount);
                 }
                 // this is just a temp loop for looking throught the given bytes
-                for (int i = 0; i < recieved.Length; i++)
+                for (int i = 0; i < memoryStream.Length; i++)
                 {
-                    Console.WriteLine(recieved[i] + "\t");
+                    Console.WriteLine(receivedBytes[i] + "\t");
                 }
             }
-
+            
             tcpSocket.Dispose();
         }
 

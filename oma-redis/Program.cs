@@ -16,11 +16,6 @@ namespace Server
         {
             var services = new ServiceCollection();
 
-
-            // DOMAIN OBJECTS
-            services.AddSingleton<KeyValueStorage>();
-            services.AddSingleton<TypeIdentifier>();
-
             // INTERFACES and IMPLEMENTATIONS
             services.AddSingleton<ITCP_Server, TCP_Server>();
             services.AddSingleton<IAOFWriter, AOFWriter>();

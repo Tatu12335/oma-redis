@@ -2,6 +2,7 @@
 using Protocol.RESP_Encoding;
 using Spectre.Console;
 using Spectre.Console.Cli;
+using System.ComponentModel;
 using System.Linq.Expressions;
 using System.Net;
 using System.Net.Sockets;
@@ -21,20 +22,28 @@ namespace Client.CLI.Commands
         }
         public class Settings : CommandSettings
         {
-            [CommandArgument(0, "<host>")]
-            required public string host { get; set; }
+            [CommandOption("--host|-h")]
+            [DefaultValue("127.0.0.1")]
+            public string host { get; set; }
 
-            [CommandArgument(1, "<port>")]
+            [CommandOption("--port|-p")]
+            [DefaultValue(6379)]
             required public int port { get; set; }
         }
 
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
+            List<string> commandArgsList = new List<string>();
+            commandArgsList.Add(settings.host);
+            commandArgsList.Add($"{settings.port}");
 
             IPEndPoint ipEndpoint = _tcpConnector.CreateIPEndpoint(settings.host, settings.port);
+
             try
             {
+                byte[] bulkStringBytes = await _respSerializer.AssembleBulkStringAsync("ping", commandArgsList, cancellationToken);
                 _tcpConnector.ConnectSocket(ipEndpoint);
+                await _tcpConnector.SendAndReceive(bulkStringBytes, cancellationToken);
 
                 return 0;
             }

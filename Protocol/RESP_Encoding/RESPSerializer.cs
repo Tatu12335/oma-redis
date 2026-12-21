@@ -10,7 +10,6 @@ namespace Protocol.RESP_Encoding
     {
         public async Task<byte[]> AssembleBulkStringAsync(string command, List<string> commandArgumentList, CancellationToken cancellationToken)
         {
-            
             byte[] commandBytes = Encoding.UTF8.GetBytes(command);
             // the name is neither good nor clear xd
             string commandToConvert = $"*{commandArgumentList.Count + 1}\r\n${commandBytes.Length}\r\n{command}\r\n";
@@ -24,7 +23,9 @@ namespace Protocol.RESP_Encoding
 
             Console.WriteLine(commandToConvert);
 
-            return new byte[1];
+            byte[] fullCommandInBytes = Encoding.UTF8.GetBytes(commandToConvert);
+            
+            return fullCommandInBytes;
         }
         public async Task<byte[]> AssembleSetBulkStringAsync(string value, string key, CancellationToken cancellationToken)
         {
