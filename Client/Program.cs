@@ -11,11 +11,7 @@ namespace Client
         static async Task<int> Main(string[] args)
         {
             var cancellationTokenSource = new CancellationTokenSource();
-            TcpConnector connector = new TcpConnector();
-            RESPDeserializer deserializer = new RESPDeserializer();
-            RESPSerializer serializer = new RESPSerializer();
             
-
             Console.CancelKeyPress += (_, e) =>
             {
                 e.Cancel = true;

@@ -10,6 +10,7 @@ namespace Client.CLI.Connections
 {
     public class TcpConnector
     {
+        private Socket _socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         public IPEndPoint CreateIPEndpoint(string host, int port)
         {
             IPAddress.TryParse(host, out IPAddress ip);
@@ -20,18 +21,11 @@ namespace Client.CLI.Connections
         public async Task SendCommand(Socket socket, byte[] buffer)
         {
             await socket.SendAsync(buffer);
-            
         }
 
-        public Socket ConnectSocket(IPEndPoint ipEndpoint)
+        public void ConnectSocket(IPEndPoint ipEndpoint)
         {
-            Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-            
-            socket.Bind(ipEndpoint);
-            socket.Listen(128);
-
-            return socket;
-            
+            _socket.ConnectAsync(ipEndpoint);
 
         }
     }

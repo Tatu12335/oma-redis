@@ -38,9 +38,10 @@ namespace Client.CLI.Commands
 
                 return 0;
             }
-            catch (SocketException)
+            catch (SocketException soex)
             {
                 AnsiConsole.MarkupLine($"[yellow]⚠️warning: server doesnt accept connections right now[/]");
+                Console.WriteLine(soex.SocketErrorCode + soex.Message);
                 return 1;
             }
             catch (OperationCanceledException)
