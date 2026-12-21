@@ -14,38 +14,38 @@ namespace Client.CLI.Commands
         private readonly TcpConnector _tcpConnector;
         private readonly RESPSerializer _respSerializer;
 
-        public PingCommand (TcpConnector tcpConnector, RESPSerializer respSerializer)
+        public PingCommand()
         {
-            this._tcpConnector = tcpConnector;
-            this._respSerializer = respSerializer;
+            this._tcpConnector = new TcpConnector();
+            this._respSerializer = new RESPSerializer();
         }
         public class Settings : CommandSettings
         {
-            [CommandArgument(0, "--host|-h")]
+            [CommandArgument(0, "<host>")]
             required public string host { get; set; }
 
-            [CommandArgument(1, "--port|-p")]
+            [CommandArgument(1, "<port>")]
             required public int port { get; set; }
         }
 
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
+
             IPEndPoint ipEndpoint = _tcpConnector.CreateIPEndpoint(settings.host, settings.port);
-            Socket socket = new Socket(null);
             try
             {
-                socket = _tcpConnector.ConnectSocket(ipEndpoint);
+                _tcpConnector.ConnectSocket(ipEndpoint);
 
                 return 0;
             }
             catch (SocketException)
             {
-                AnsiConsole.MarkupLine($"[red]❌Error: Socket disconnected");
+                AnsiConsole.MarkupLine($"[yellow]⚠️warning: server doesnt accept connections right now[/]");
                 return 1;
             }
             catch (OperationCanceledException)
             {
-                AnsiConsole.MarkupLine($"[yellow]⚠️warning: Operation cancelled");
+                AnsiConsole.MarkupLine($"[yellow]⚠️warning: Operation cancelled[/]");
                 return 0;
             }
             // As with the server, the Spectre.Console exception middleware will catch every other error than those listed above
