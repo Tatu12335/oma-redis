@@ -23,7 +23,7 @@ namespace Client
             {
                 config.SetApplicationName("oma-redis-CLI");
                 config.AddCommand<PingCommand>("ping");
-
+                config.AddCommand<GetCommand>("get");
 
                 config.SetExceptionHandler((ex, context) =>
                 {
