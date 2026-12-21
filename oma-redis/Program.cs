@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Protocol.RESP_Encoding;
-using Server.Domain.Storage;
 using Server.Interfaces;
 using Server.Middleware;
 using Server.ServerCommands;
@@ -25,6 +24,9 @@ namespace Server
             // INTERFACES and IMPLEMENTATIONS
             services.AddSingleton<ITCP_Server, TCP_Server>();
             services.AddSingleton<IAOFWriter, AOFWriter>();
+        // INTERFACES and IMPLEMENTATIONS
+        services.AddSingleton<ITCP_Server, TCP_Server>();
+        services.AddSingleton<IAOFWriter, AOFWriter>();
 
             // SERVICES
             services.AddSingleton<AOFReader>();
