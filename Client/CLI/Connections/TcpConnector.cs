@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -18,9 +19,16 @@ namespace Client.CLI.Connections
 
             return ipEndpoint;
         }
-        public async Task SendCommand(Socket socket, byte[] buffer)
+        public async Task SendAndReceive(byte[] buffer, CancellationToken cancellationToken)
         {
-            await socket.SendAsync(buffer);
+            byte[] bytesReceived = new byte[1024];
+            await _socket.SendAsync(buffer);
+           
+            while (cancellationToken.IsCancellationRequested)
+            {
+                await _socket.ReceiveAsync(bytesReceived);
+            }
+            Console.WriteLine(Encoding.UTF8.GetString(bytesReceived));
         }
 
         public void ConnectSocket(IPEndPoint ipEndpoint)
