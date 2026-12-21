@@ -8,10 +8,7 @@
 
             for (int i = 0; i < span.Length; i++)
             {
-                switch (span[i])
-                {
-                    case: 
-                }
+                
             }
 
             return null;
