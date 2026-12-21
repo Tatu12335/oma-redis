@@ -20,11 +20,15 @@ namespace Client.CLI.Commands
         }
         public override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
         {
+            List<string> commandArgsList = new List<string>();
+            commandArgsList.Add(settings.Key);
+            commandArgsList.Add(settings.Value);
+
             AnsiConsole.MarkupLine($"[blue]Setting key '{settings.Key}' to value '{settings.Value}'[/]");
             try
             {
-                // Sorry for that the value and the key are in a odd order
-                var setCommandBytes = await _respSerializer.AssembleSetBulkStringAsync(settings.Value, settings.Key, cancellationToken);
+                byte[] setCommandBytes = await _respSerializer.AssembleBulkStringAsync("set", commandArgsList, cancellationToken);
+
 
                 return 0;
             }

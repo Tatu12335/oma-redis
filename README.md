@@ -28,7 +28,9 @@ sequenceDiagram
 	- Microsoft.extensions.DependencyInjection
 ##	Design decisions
 	- In the middle of the project, decided to refactor client, server, protocol, and the "ServiceCollector" (In the lack of a better word), 
-	  to smaller projects inside the solution.
+	  to smaller projects inside the solution. Because i wanted the structure clearer.
+	- Decided to keep the RESP-data as a string, and not byte[] for pretty long. performance wise, i think it might not have been the best decision,
+	  but i wont make the conversion too eary, unless the performance after testing is really bad.
 ## Tests
 
 ## What have i learned
