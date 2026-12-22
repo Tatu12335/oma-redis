@@ -1,10 +1,11 @@
 ﻿using Server.Interfaces;
 using Spectre.Console;
 using Spectre.Console.Cli;
+using System.Collections.Frozen;
 using System.ComponentModel;
 using System.Net.Sockets;
 
-namespace Server.ServerCommands
+namespace Server.Services.Commands
 {
     public class ServerStartCommand : AsyncCommand<ServerStartCommand.Settings>
     {
@@ -26,7 +27,6 @@ namespace Server.ServerCommands
         {
             // Starting the server, and accepting connections will be handled by different try/catch blocks
             // decided to keep them at the same try/catch because the result will be about the same.
-
             try
             {
                 _tcpServer.StartServer(settings.port);

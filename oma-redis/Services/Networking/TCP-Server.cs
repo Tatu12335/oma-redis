@@ -2,6 +2,7 @@
 using Server.Services.Persistance;
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 
 namespace Server.Services.Networking
 {
@@ -29,21 +30,17 @@ namespace Server.Services.Networking
         {
             byte[] receivedBytes = new byte[1024];
             MemoryStream memoryStream = new MemoryStream();
+            memoryStream.Position = 0;
+
             while (!cancellationToken.IsCancellationRequested)
             {
                 using (var clientSocket = await tcpSocket.AcceptAsync(cancellationToken))
                 {
-                    // Remember to not use await in the using statement, because it will dispose the clientSocket before the await is completed.
                     int receivedCount = clientSocket.Receive(receivedBytes ,SocketFlags.None);
                     memoryStream.Write(receivedBytes, 0, receivedCount);
                 }
-                // this is just a temp loop for looking throught the given bytes
-                for (int i = 0; i < memoryStream.Length; i++)
-                {
-                    Console.WriteLine(receivedBytes[i] + "\t");
-                }
+                
             }
-            
             tcpSocket.Dispose();
         }
 
