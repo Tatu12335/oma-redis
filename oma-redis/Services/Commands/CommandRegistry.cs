@@ -18,11 +18,7 @@ namespace Server.Services.Commands
         { 
             for (int i = 0; i < FrozenCommandRegistry.Count; i++)
             {
-                // remember to catch nulls in the startservercommand 
-                if (FrozenCommandRegistry[key] == null)
-                    throw new NullReferenceException("Command not found");
-                else
-                    return FrozenCommandRegistry[key];
+                   
             }
         }
     }

@@ -8,6 +8,6 @@ namespace Server.Interfaces
 {
     public interface ICommand
     {
-
+        public void Set();
     }
 }
