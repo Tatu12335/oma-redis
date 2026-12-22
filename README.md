@@ -34,6 +34,8 @@ sequenceDiagram
 	  but i wont make the conversion too eary, unless the performance after testing is really bad.
 
 	- Not using await in the acceptConnections loop, because the tcpSocket would be disposed too early.
+
+	- The infrastructure is in the services layer, because i thought it would be let's say over abstraction at this point (22.12.2026)
 ## Tests
 
 ## What have i learned
