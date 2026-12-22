@@ -1,6 +1,4 @@
 ﻿using Client.CLI.Commands;
-using Client.CLI.Connections;
-using Protocol.RESP_Encoding;
 using Spectre.Console;
 using Spectre.Console.Cli;
 
@@ -11,7 +9,7 @@ namespace Client
         static async Task<int> Main(string[] args)
         {
             var cancellationTokenSource = new CancellationTokenSource();
-            
+
             Console.CancelKeyPress += (_, e) =>
             {
                 e.Cancel = true;

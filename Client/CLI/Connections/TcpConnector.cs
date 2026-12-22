@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
+﻿using System.Net;
 using System.Net.Sockets;
-using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace Client.CLI.Connections
 {
@@ -23,7 +18,7 @@ namespace Client.CLI.Connections
         {
             byte[] bytesReceived = new byte[1024];
             await _socket.SendAsync(buffer);
-           
+
             while (cancellationToken.IsCancellationRequested)
             {
                 await _socket.ReceiveAsync(bytesReceived);

@@ -8,7 +8,7 @@
 
             for (int i = 0; i < span.Length; i++)
             {
-                
+
             }
 
             return null;

@@ -2,7 +2,6 @@
 using Server.Services.Persistance;
 using System.Net;
 using System.Net.Sockets;
-using System.Text;
 
 namespace Server.Services.Networking
 {
@@ -36,10 +35,10 @@ namespace Server.Services.Networking
             {
                 using (var clientSocket = await tcpSocket.AcceptAsync(cancellationToken))
                 {
-                    int receivedCount = clientSocket.Receive(receivedBytes ,SocketFlags.None);
+                    int receivedCount = clientSocket.Receive(receivedBytes, SocketFlags.None);
                     memoryStream.Write(receivedBytes, 0, receivedCount);
                 }
-                
+
             }
             tcpSocket.Dispose();
         }

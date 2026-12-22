@@ -1,8 +1,4 @@
-﻿using System.Security.Cryptography.X509Certificates;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
+﻿using System.Text;
 
 namespace Protocol.RESP_Encoding
 {
@@ -24,7 +20,7 @@ namespace Protocol.RESP_Encoding
             Console.WriteLine(commandToConvert);
 
             byte[] fullCommandInBytes = Encoding.UTF8.GetBytes(commandToConvert);
-            
+
             return fullCommandInBytes;
         }
         public async Task<byte[]> AssembleSetBulkStringAsync(string value, string key, CancellationToken cancellationToken)
