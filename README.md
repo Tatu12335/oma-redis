@@ -1,7 +1,7 @@
 # oma-redis, a minimal redis clone written in C# for educational purposes
 
 ## Features
-	- Set command
+	- Set command (Very soon)
 	- Start server commnd
 ## Supported Data Types
 	- String
