@@ -13,7 +13,7 @@
 ## Usage
 	- Move to the folder that holds Client.csproj
 	- Run the command
-``` dotnet run -- set <key> <value> ```
+```  ```
 
 ## Dataflow
 ```mermaid
