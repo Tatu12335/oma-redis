@@ -30,6 +30,7 @@ namespace Protocol.RESP_Encoding
             string setCommand = $"*3\r\n$3\r\nSET\r\n${keyBytes.Length}\r\n{key}\r\n${valueBytes.Length}\r\n{value}\r\n";
             var setCommandBytes = Encoding.UTF8.GetBytes(setCommand);
             return setCommandBytes;
+            
         }
     }
 }

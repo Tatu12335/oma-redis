@@ -22,7 +22,7 @@ namespace Client.CLI.Commands
         {
             [CommandOption("--host|-h")]
             [DefaultValue("127.0.0.1")]
-            public string host { get; set; }
+            required public string host { get; set; }
 
             [CommandOption("--port|-p")]
             [DefaultValue(6379)]

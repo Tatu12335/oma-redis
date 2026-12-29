@@ -13,10 +13,12 @@ namespace Server.Services.Networking
         private Socket tcpSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         private readonly IAOFWriter _aofWriter;
         private readonly AOFReader _aofReader;
-        public TCP_Server(IAOFWriter aofWriter, AOFReader aofReader)
+        private readonly CommandProcessor _commandProcessor;
+        public TCP_Server(IAOFWriter aofWriter, AOFReader aofReader, CommandProcessor commandProcessor)
         {
             this._aofWriter = aofWriter;
             this._aofReader = aofReader;
+            this._commandProcessor = commandProcessor;
         }
 
         public void StartServer(int port)
