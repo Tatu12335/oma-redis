@@ -2,8 +2,7 @@
 using Protocol.RESP_Encoding;
 using Server.Interfaces;
 using Server.Middleware;
-using Server.ServerCommands;
-using Server.Services;
+using Server.Services.Commands;
 using Server.Services.Networking;
 using Server.Services.Persistance;
 using Spectre.Console;
@@ -19,9 +18,9 @@ namespace Server
             // INTERFACES and IMPLEMENTATIONS
             services.AddSingleton<ITCP_Server, TCP_Server>();
             services.AddSingleton<IAOFWriter, AOFWriter>();
-        // INTERFACES and IMPLEMENTATIONS
-        services.AddSingleton<ITCP_Server, TCP_Server>();
-        services.AddSingleton<IAOFWriter, AOFWriter>();
+            // INTERFACES and IMPLEMENTATIONS
+            services.AddSingleton<ITCP_Server, TCP_Server>();
+            services.AddSingleton<IAOFWriter, AOFWriter>();
 
             // SERVICES
             services.AddSingleton<AOFReader>();
@@ -62,9 +61,9 @@ namespace Server
                     return 1;
                 });
             });
-            
-            
-                
+
+
+
 
             return await ui.RunAsync(args, cts.Token);
         }

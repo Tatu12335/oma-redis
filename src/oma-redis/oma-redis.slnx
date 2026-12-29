@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="../Client/Client.csproj" Id="c7f56df5-6e71-4e2d-84e7-b9d69875830f" />
   <Project Path="../Protocol/Protocol.csproj" Id="d05b8407-b659-4316-9bfb-d337d5d0f43d" />
+  <Project Path="../UnitTests/UnitTests.csproj" Id="a8c87b1c-4e78-4c4b-8643-6ef5f56f558a" />
   <Project Path="Server.csproj" />
 </Solution>

@@ -3,10 +3,8 @@ using Protocol.RESP_Encoding;
 using Spectre.Console;
 using Spectre.Console.Cli;
 using System.ComponentModel;
-using System.Linq.Expressions;
 using System.Net;
 using System.Net.Sockets;
-using System.Reflection.Metadata;
 
 namespace Client.CLI.Commands
 {
@@ -24,7 +22,7 @@ namespace Client.CLI.Commands
         {
             [CommandOption("--host|-h")]
             [DefaultValue("127.0.0.1")]
-            public string host { get; set; }
+            required public string host { get; set; }
 
             [CommandOption("--port|-p")]
             [DefaultValue(6379)]
