@@ -2,7 +2,6 @@
 using Server.Services.Persistance;
 using System.Net;
 using System.Net.Sockets;
-using System.Text;
 
 namespace Server.Services.Networking
 {
@@ -14,10 +13,12 @@ namespace Server.Services.Networking
         private Socket tcpSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         private readonly IAOFWriter _aofWriter;
         private readonly AOFReader _aofReader;
-        public TCP_Server(IAOFWriter aofWriter, AOFReader aofReader)
+        private readonly CommandProcessor _commandProcessor;
+        public TCP_Server(IAOFWriter aofWriter, AOFReader aofReader, CommandProcessor commandProcessor)
         {
             this._aofWriter = aofWriter;
             this._aofReader = aofReader;
+            this._commandProcessor = commandProcessor;
         }
 
         public void StartServer(int port)
@@ -36,10 +37,10 @@ namespace Server.Services.Networking
             {
                 using (var clientSocket = await tcpSocket.AcceptAsync(cancellationToken))
                 {
-                    int receivedCount = clientSocket.Receive(receivedBytes ,SocketFlags.None);
+                    int receivedCount = clientSocket.Receive(receivedBytes, SocketFlags.None);
                     memoryStream.Write(receivedBytes, 0, receivedCount);
                 }
-                
+
             }
             tcpSocket.Dispose();
         }

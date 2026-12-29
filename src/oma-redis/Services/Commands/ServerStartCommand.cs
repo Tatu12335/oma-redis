@@ -1,7 +1,6 @@
 ﻿using Server.Interfaces;
 using Spectre.Console;
 using Spectre.Console.Cli;
-using System.Collections.Frozen;
 using System.ComponentModel;
 using System.Net.Sockets;
 
