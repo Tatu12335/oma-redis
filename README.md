@@ -15,11 +15,15 @@
 	- Run the command
 ```  ```
 
-## Dataflow
+## Dataflow(As of now, the command support is pretty limitted so the diagram is pretty simple)
 ```mermaid
 sequenceDiagram
-    participant U as User
-    participant C as Command
+    Client ->> Command : Sends ping command for example
+    Command ->> Serializer : Serializes given command
+    Serializer ->> Client : Sends serialized command back to the client
+    Client ->> Server : Send the data to the server
+    Server ->> Client : Sends back a response in this case the string "PONG"
+	
 ```
 ## Stack
 	- .NET 8.0
